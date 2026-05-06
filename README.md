@@ -108,3 +108,9 @@ Middleware Handling
 Session Management
 Secure Password Storage
 Scalable Folder Structure
+
+---
+
+## 📝 License
+
+ISC License

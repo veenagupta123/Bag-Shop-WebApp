@@ -13,7 +13,7 @@ module.exports.registerUser = async function(req, res){
 
         bcrypt.genSalt(10, function(err, salt){
             bcrypt.hash(password, salt, async function(err, hash){
-                if(err) res.send(err.message);
+                if(err) return res.send(err.message);
                 let user = await userModel.create({
                     fullName: fullname,
                     email: email,
@@ -22,13 +22,14 @@ module.exports.registerUser = async function(req, res){
         
                 let token = generateToken(user);
                 res.cookie("token", token);
-                res.send("user created successfully");
+                res.redirect("/shop");
             })
         })
         
     }
     catch(err){
         console.log(err.message);
+        res.send("Error creating account");
     }
 }
 module.exports.loginUser = async function(req, res){
@@ -41,7 +42,7 @@ module.exports.loginUser = async function(req, res){
         if(result){
             let token = generateToken(user);
             res.cookie("token", token);
-            res.send("You can login");
+            res.redirect("/shop");
         }
         else return res.send("Email or password is incorrect");
     })
