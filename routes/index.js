@@ -41,7 +41,13 @@ router.get("/cart", isLoggedIn, async function(req, res){
 router.get("/addtocart/:productId", isLoggedIn, async function(req, res){
     let user = await userModel.findOne({ email: req.user.email });
 
-    user.cart = req.params.productId;
+    if (!user) {
+        req.flash("error", "User not found.");
+        return res.redirect("/shop");
+    }
+
+    user.cart = user.cart || [];
+    user.cart.push(req.params.productId);
     await user.save();
     req.flash("success", "Added to cart");
     res.redirect("/shop");

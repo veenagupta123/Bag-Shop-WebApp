@@ -8,25 +8,38 @@ The project demonstrates backend architecture, authentication, product managemen
 ## 🚀 Tech Stack
 
 **Backend:**
+
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 
 **Authentication & Security:**
+
 - JSON Web Token (JWT)
 - bcrypt (Password Hashing)
 - Express Session
 
 **Frontend:**
+
 - EJS (Embedded JavaScript Templates)
 - CSS
 - Static Assets (Public Folder)
 
 **Other Tools:**
+
 - Multer (File Uploads)
 - connect-flash
 - dotenv
+
+---
+
+## 🧰 Setup
+
+1. Copy `.env.example` to `.env`
+2. Set values for `JWT_KEY`, `EXPRESS_SESSION_SECRET`, and `MONGODB_URI`
+3. Install dependencies: `npm install`
+4. Start the app: `npm start`
 
 ---
 
@@ -70,7 +83,6 @@ Bag-Shop/
 ├── app.js # Entry point
 ├── package.json
 └── package-lock.json
-
 
 ---
 
